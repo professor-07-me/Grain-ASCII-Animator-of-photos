@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grain — Photo to Particle Portrait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <header class="brand">
+      <h1>Grain</h1>
+      <p>Turn any photograph into an animated particle portrait.</p>
+    </header>
+
+    <button class="btn primary big" id="uploadBtn" type="button">Upload photo</button>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+    <div class="orig" id="origCard" hidden>
+      <img id="thumb" alt="Original photo">
+      <div><strong>Original</strong><span id="meta"></span></div>
+    </div>
+
+    <section id="controls" class="controls" aria-label="Customization controls"></section>
+
+    <button class="btn ghost" id="resetBtn" type="button">Reset to defaults</button>
+  </aside>
+
+  <main class="preview">
+    <div class="toolbar">
+      <button class="btn" id="replayBtn" type="button" disabled>Replay reveal</button>
+      <button class="btn" id="compareBtn" type="button" disabled aria-pressed="false">Before / After</button>
+      <span class="spacer"></span>
+      <button class="btn" id="pngBtn" type="button" disabled>Download PNG</button>
+      <button class="btn" id="videoBtn" type="button" disabled>Export video</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="drop" id="drop" role="button" tabindex="0">
+        <div class="drop-art" aria-hidden="true"></div>
+        <h2>Drop a photograph here</h2>
+        <p>JPG, PNG or WEBP. Everything is processed in your browser — nothing is uploaded.</p>
+        <span class="btn primary">Choose a file</span>
+      </div>
+      <div class="frame" id="frame" hidden>
+        <canvas id="view"></canvas>
+        <img id="orig" alt="Original photo overlay">
+        <div class="divider" id="divider"></div>
+      </div>
+    </div>
+
+    <div class="compare-bar" id="compareBar" hidden>
+      <span>Original</span>
+      <input type="range" id="split" min="0" max="100" value="50" aria-label="Before and after split">
+      <span>Particles</span>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
